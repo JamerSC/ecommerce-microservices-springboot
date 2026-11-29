@@ -19,11 +19,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.*;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-import static org.springframework.test.util.AssertionErrors.*;
 
 @ExtendWith(MockitoExtension.class)
 public class UserServiceImplTest {
@@ -117,59 +115,59 @@ public class UserServiceImplTest {
     // CREATE USER
     // ==========================================
 
-//    @Test
-//    void createUser_ShouldCreateUser_WhenDataIsValid() {
-//
-//        // Arrange
-//        UserCreateDto dto = new UserCreateDto();
-//
-//        dto.setFirstName("John");
-//        dto.setMiddleName("Michael");
-//        dto.setLastName("Doe");
-//        dto.setEmail("john@mail.com");
-//        dto.setUsername("johndoe");
-//        dto.setPassword("Test123$");
-//        dto.setConfirmPassword("Test123$");
-//        dto.setIsActive(true);
-//        dto.setIsAdmin(false);
-//        dto.setRoleIds(Set.of(1L));
-//
-//        when(securityService.getUserAuthentication(authentication))
-//                .thenReturn(currentUser);
-//
-//        when(userRepository.existsByEmail(dto.getEmail()))
-//                .thenReturn(false);
-//
-//        when(userRepository.existsByUsername(dto.getUsername()))
-//                .thenReturn(false);
-//
-//        when(roleRepository.findAllById(dto.getRoleIds()))
-//                .thenReturn(List.of(role));
-//
-//        when(passwordEncoder.encode("Test123$"))
-//                .thenReturn("encodedPassword");
-//
-//        when(userRepository.save(any(User.class)))
-//                .thenAnswer(invocation -> {
-//                    User saved = invocation.getArgument(0);
-//                    saved.setId(2L);
-//                    return saved;
-//                });
-//
-//        // Act
-//        UserDto result = userService.createUser(dto, authentication);
-//
-//        // Assert
-//        assertNotNull(result);
-//        assertEquals(2L, result.id());
-//        assertEquals("john@mail.com", result.email());
-//        assertEquals("johndoe", result.username());
-//        assertTrue(result.isActive());
-//        assertFalse(result.isAdmin());
-//
-//        verify(passwordEncoder).encode("Test123$");
-//        verify(userRepository).save(any(User.class));
-//    }
+    @Test
+    void createUser_ShouldCreateUser_WhenDataIsValid() {
+
+        // Arrange
+        UserCreateDto dto = new UserCreateDto();
+
+        dto.setFirstName("John");
+        dto.setMiddleName("Michael");
+        dto.setLastName("Doe");
+        dto.setEmail("john@mail.com");
+        dto.setUsername("johndoe");
+        dto.setPassword("Test123$");
+        dto.setConfirmPassword("Test123$");
+        dto.setIsActive(true);
+        dto.setIsAdmin(false);
+        dto.setRoleIds(Set.of(1L));
+
+        when(securityService.getUserAuthentication(authentication))
+                .thenReturn(currentUser);
+
+        when(userRepository.existsByEmail(dto.getEmail()))
+                .thenReturn(false);
+
+        when(userRepository.existsByUsername(dto.getUsername()))
+                .thenReturn(false);
+
+        when(roleRepository.findAllById(dto.getRoleIds()))
+                .thenReturn(List.of(role));
+
+        when(passwordEncoder.encode("Test123$"))
+                .thenReturn("encodedPassword");
+
+        when(userRepository.save(any(User.class)))
+                .thenAnswer(invocation -> {
+                    User saved = invocation.getArgument(0);
+                    saved.setId(2L);
+                    return saved;
+                });
+
+        // Act
+        UserDto result = userService.createUser(dto, authentication);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2L, result.getId());
+        assertEquals("john@mail.com", result.getEmail());
+        assertEquals("johndoe", result.getUsername());
+        assertEquals(Boolean.TRUE, result.getIsActive());
+        assertEquals(Boolean.FALSE, result.getIsAdmin());
+
+        verify(passwordEncoder).encode("Test123$");
+        verify(userRepository).save(any(User.class));
+    }
 
     @Test
     void createUser_ShouldThrowException_WhenPasswordsDoNotMatch() {
@@ -280,54 +278,54 @@ public class UserServiceImplTest {
     // UPDATE USER
     // ==========================================
 
-//    @Test
-//    void updateUser_ShouldUpdateUser_WhenUserExists() {
-//
-//        // Arrange
-//        User existingUser = new User();
-//
-//        existingUser.setId(2L);
-//        existingUser.setFirstName("John");
-//        existingUser.setLastName("Doe");
-//        existingUser.setEmail("john@mail.com");
-//        existingUser.setUsername("johndoe");
-//        existingUser.setIsActive(true);
-//        existingUser.setIsAdmin(false);
-//        existingUser.setRoles(new HashSet<>(Set.of(role)));
-//
-//        UserUpdateDto dto = new UserUpdateDto();
-//
-//        dto.setIsActive(false);
-//        dto.setIsAdmin(true);
-//        dto.setRoleIds(Set.of(1L));
-//
-//        when(securityService.getUserAuthentication(authentication))
-//                .thenReturn(currentUser);
-//
-//        when(userRepository.findById(2L))
-//                .thenReturn(Optional.of(existingUser));
-//
-//        when(roleRepository.findAllById(dto.getRoleIds()))
-//                .thenReturn(List.of(role));
-//
-//        when(userRepository.save(any(User.class)))
-//                .thenAnswer(invocation -> invocation.getArgument(0));
-//
-//        // Act
-//        UserDto result = userService.updateUser(
-//                2L,
-//                dto,
-//                authentication
-//        );
-//
-//        // Assert
-//        assertNotNull(result);
-//        assertEquals(2L, result.getId());
-//        assertFalse(result.getIsActive());
-//        assertTrue(result.getIsAdmin());
-//
-//        verify(userRepository).save(existingUser);
-//    }
+    @Test
+    void updateUser_ShouldUpdateUser_WhenUserExists() {
+
+        // Arrange
+        User existingUser = new User();
+
+        existingUser.setId(2L);
+        existingUser.setFirstName("John");
+        existingUser.setLastName("Doe");
+        existingUser.setEmail("john@mail.com");
+        existingUser.setUsername("johndoe");
+        existingUser.setIsActive(true);
+        existingUser.setIsAdmin(false);
+        existingUser.setRoles(new HashSet<>(Set.of(role)));
+
+        UserUpdateDto dto = new UserUpdateDto();
+
+        dto.setIsActive(false);
+        dto.setIsAdmin(true);
+        dto.setRoleIds(Set.of(1L));
+
+        when(securityService.getUserAuthentication(authentication))
+                .thenReturn(currentUser);
+
+        when(userRepository.findById(2L))
+                .thenReturn(Optional.of(existingUser));
+
+        when(roleRepository.findAllById(dto.getRoleIds()))
+                .thenReturn(List.of(role));
+
+        when(userRepository.save(any(User.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        // Act
+        UserDto result = userService.updateUser(
+                2L,
+                dto,
+                authentication
+        );
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2L, result.getId());
+        assertFalse(result.getIsActive());
+        assertTrue(result.getIsAdmin());
+
+        verify(userRepository).save(existingUser);
+    }
 
     @Test
     void updateUser_ShouldThrowException_WhenUserDoesNotExist() {
