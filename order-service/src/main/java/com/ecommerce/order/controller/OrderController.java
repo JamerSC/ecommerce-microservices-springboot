@@ -1,8 +1,6 @@
 package com.ecommerce.order.controller;
 
-import com.ecommerce.order.dto.CreateOrderDto;
-import com.ecommerce.order.dto.OrderDto;
-import com.ecommerce.order.dto.UpdateOrderDto;
+import com.ecommerce.order.dto.*;
 import com.ecommerce.order.service.OrderService;
 import com.ecommerce.order.util.ApiResponse;
 import jakarta.validation.Valid;
@@ -12,7 +10,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -66,7 +67,7 @@ public class OrderController {
         OrderDto createdOrder = orderService.createOrder(orderDto);
         return ResponseEntity.ok(ApiResponse.<OrderDto>builder()
                 .success(true)
-                .message("Product created successfully")
+                .message("Order created successfully")
                 .data(createdOrder)
                 .status(201)
                 .timestamp(java.time.LocalDateTime.now())
@@ -112,5 +113,52 @@ public class OrderController {
         orders.add(new OrderDto(1L, 1L, BigDecimal.valueOf(100.00), null, 1L, null, 1L, null));
         orders.add(new OrderDto(2L, 2L, BigDecimal.valueOf(200.00), null, 1L, null, 1L, null));
         return orders;
+    }
+
+    // ==========================================
+    // CUSTOMER
+    // ==========================================
+
+    @PostMapping("/create-my-orders")
+    public ResponseEntity<ApiResponse<OrderResponseDto>> createOrder(
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody OrderRequestDto request
+    ) {
+        Number userId = jwt.getClaim("userId");
+
+        assert userId != null;
+        OrderResponseDto response = orderService.createMyOrder(
+                userId.longValue(),
+                request
+        );
+
+        return ResponseEntity.ok(ApiResponse.<OrderResponseDto>builder()
+                .success(true)
+                .message("Product created successfully")
+                .data(response)
+                .status(201)
+                .timestamp(java.time.LocalDateTime.now())
+                .build()
+        );
+    }
+
+
+    @GetMapping("/my-orders")
+    public ResponseEntity<ApiResponse<List<OrderDto>>> getMyOrders(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        Number userId = jwt.getClaim("userId");
+
+        assert userId != null;
+        List<OrderDto> response = orderService.getMyOrders(userId.longValue());
+
+        return ResponseEntity.ok(ApiResponse.<List<OrderDto>>builder()
+                .success(true)
+                .message("Orders retrieved successfully")
+                .data(response)
+                .status(200)
+                .timestamp(java.time.LocalDateTime.now())
+                .build()
+        );
     }
 }

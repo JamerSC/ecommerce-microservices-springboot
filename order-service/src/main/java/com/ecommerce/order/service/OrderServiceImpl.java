@@ -1,8 +1,6 @@
 package com.ecommerce.order.service;
 
-import com.ecommerce.order.dto.CreateOrderDto;
-import com.ecommerce.order.dto.OrderDto;
-import com.ecommerce.order.dto.UpdateOrderDto;
+import com.ecommerce.order.dto.*;
 import com.ecommerce.order.entity.Order;
 import com.ecommerce.order.exception.ResourceNotFoundException;
 import com.ecommerce.order.repository.OrderRepository;
@@ -138,5 +136,19 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public void deleteOrder(Long orderId) {
         orderRepository.deleteById(orderId);
+    }
+
+    // ==========================================
+    // CUSTOMER
+    // ==========================================
+
+    @Override
+    public OrderResponseDto createMyOrder(Long customerId, OrderRequestDto dto) {
+        return null;
+    }
+
+    @Override
+    public List<OrderDto> getMyOrders(Long customerId) {
+        return List.of();
     }
 }
