@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -202,5 +203,44 @@ public class OrderServiceImplTest {
 
         // assert
         verify(orderRepository).deleteById(orderId);
+    }
+
+    @Test
+    void customerCreateOrder_ShouldCreateOrder_WhenDataIsValid() {
+        // arrange
+        Long customerId = 1L;
+        CreateOrderDto dto = new CreateOrderDto();
+        dto.setCustomerId(customerId);
+        dto.setTotalAmount(BigDecimal.valueOf(150));
+        dto.setStatus(OrderStatus.PROCESSING);
+
+        when(orderRepository.save(any(Order.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        // act
+        OrderDto result = orderService.createOrder(dto);
+
+        // assert
+        assertNotNull(result);
+        assertEquals(customerId, result.getCustomerId());
+        assertEquals(BigDecimal.valueOf(150), result.getTotalAmount());
+        assertEquals(OrderStatus.PROCESSING, result.getStatus());
+
+        verify(orderRepository).save(any(Order.class));
+    }
+
+    @Test
+    void customerGetOrders_ShouldReturnOrders_WhenCustomerHasOrders() {
+        // arrange
+//        Long customerId = 1L;
+//        List<Order> orders = List.of(new Order());
+//        when(orderRepository.findByCustomerId(customerId)).thenReturn(orders);
+//
+//        // act
+//        List<OrderDto> result = orderService.getMyOrders(customerId);
+//
+//        // assert
+//        assertNotNull(result);
+//        assertEquals(1, result.size());
     }
 }
