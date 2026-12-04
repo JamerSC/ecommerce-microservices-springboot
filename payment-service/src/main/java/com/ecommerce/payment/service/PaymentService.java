@@ -1,0 +1,6 @@
+package com.ecommerce.payment.service;
+
+public interface PaymentService {
+
+    String testPaymentService();
+}
