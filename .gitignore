@@ -1,21 +1,54 @@
+# 12-04-2026
+# ===================================
+# 🧱 SPRING BOOT / MAVEN DEFAULT
+# ===================================
 
-# Java and Maven
+HELP.md
 target/
-*.class
-*.jar
-!mvnw
-!mvnw.cmd
+.mvn/wrapper/maven-wrapper.jar
 
-# IntelliJ IDEA
-.idea/
-*.iml
-out/
+### VS Code ###
+.vscode/
 
-# Environment and secrets
+# ===================================
+# 🔒 SECURITY & CONFIGURATION
+# ===================================
+
+# Environment variables
 .env
 .env.*
-!.env.example
-application-local.properties
 
-# Operating system
+# Sensitive config files
+src/main/resources/application.properties
+src/main/resources/application.yml
+src/main/resources/application-local.properties
+src/main/resources/application-dev.properties
+src/main/resources/application-prod.properties
+
+# Include example template files, static, & templates
+!src/main/resources/application-sample.properties
+!src/main/resources/static/
+!src/main/resources/templates/
+
+# Keys or credentials
+*.key
+*.pem
+*.crt
+*.keystore
+
+# ===================================
+# 🧩 LOGS / TEMP FILES
+# ===================================
+
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+
+# ===================================
+# 💻 OS-SPECIFIC FILES
+# ===================================
+
 .DS_Store
+Thumbs.db
