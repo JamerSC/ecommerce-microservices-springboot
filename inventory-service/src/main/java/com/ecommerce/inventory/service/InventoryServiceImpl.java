@@ -12,6 +12,6 @@ import org.springframework.stereotype.Service;
 public class InventoryServiceImpl implements InventoryService {
     @Override
     public String getTestInventory() {
-        return "Test Inventory";
+        return "Test Inventory Service";
     }
 }
