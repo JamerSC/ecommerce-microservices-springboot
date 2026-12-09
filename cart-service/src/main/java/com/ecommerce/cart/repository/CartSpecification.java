@@ -1,0 +1,4 @@
+package com.ecommerce.cart.repository;
+
+public class CartSpecification {
+}
