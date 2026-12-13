@@ -1,6 +1,6 @@
 package com.ecommerce.order.dto;
 
-import com.ecommerce.order.entity.OrderStatus;
+import com.ecommerce.order.enums.OrderStatus;
 import lombok.*;
 
 import java.math.BigDecimal;

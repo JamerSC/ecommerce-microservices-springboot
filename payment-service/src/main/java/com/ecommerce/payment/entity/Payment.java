@@ -19,6 +19,10 @@ import java.time.OffsetDateTime;
 @ToString
 public class Payment {
 
+    // Use a payment provider such as Stripe or PayPal rather than storing card numbers or CVV values in your database.
+    
+    // id, order_id, customer_id, amount, currency, status, provider
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

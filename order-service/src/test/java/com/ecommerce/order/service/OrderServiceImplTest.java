@@ -4,7 +4,7 @@ import com.ecommerce.order.dto.CreateOrderDto;
 import com.ecommerce.order.dto.OrderDto;
 import com.ecommerce.order.dto.UpdateOrderDto;
 import com.ecommerce.order.entity.Order;
-import com.ecommerce.order.entity.OrderStatus;
+import com.ecommerce.order.enums.OrderStatus;
 import com.ecommerce.order.exception.ResourceNotFoundException;
 import com.ecommerce.order.repository.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,10 +14,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
