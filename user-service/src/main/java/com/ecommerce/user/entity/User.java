@@ -18,6 +18,9 @@ import java.util.Set;
 @ToString
 public class User {
 
+    // You can use USER instead of CUSTOMER if you want to preserve the role you've already implemented.
+    // Just keep the role naming consistent across your JWT and security configurations.
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

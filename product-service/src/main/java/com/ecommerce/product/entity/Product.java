@@ -23,6 +23,11 @@ import java.time.OffsetDateTime;
 @ToString
 public class Product {
 
+    // id, sku, name, description, price, category_id, status
+    
+    // Important: Product Service owns product descriptions and prices. Inventory Service owns stock quantities.
+    // Don't maintain competing stock values in both services.
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

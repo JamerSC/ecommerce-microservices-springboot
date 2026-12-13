@@ -1,4 +1,4 @@
-package com.ecommerce.order.entity;
+package com.ecommerce.order.enums;
 
 public enum OrderStatus {
     PENDING,
