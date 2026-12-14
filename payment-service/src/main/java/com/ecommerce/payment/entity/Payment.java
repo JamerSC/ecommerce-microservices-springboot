@@ -1,5 +1,6 @@
 package com.ecommerce.payment.entity;
 
+import com.ecommerce.payment.enums.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedBy;
@@ -27,6 +28,9 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "order_id", nullable = false)
+    private Long orderId;
+
     @Column(name = "customer_id", nullable = false)
     private Long customerId;
 
@@ -34,17 +38,29 @@ public class Payment {
             nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
-//    @Enumerated(EnumType.STRING)
-//    @Column(nullable = false, length = 30)
-//    private OrderStatus status;
+    @Column(name = "currency", nullable = false, length = 30)
+    private String currency;
+
+    @Column(name = "provider", nullable = false, length = 30)
+    private String provider;
+
+    @Column(name = "card_number", nullable = false, length = 30)
+    private String cardNumber;
+
+    @Column(name = "ccv", nullable = false, length = 5)
+    private String ccv;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private PaymentStatus status;
 
     @CreatedBy
-    @Column(name = "created_by", nullable = false, updatable = false)
-    private Long createdBy;
+    @Column(name = "paid_by", nullable = false, updatable = false)
+    private Long paidBy;
 
     @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;;
+    @Column(name = "payment_at", nullable = false, updatable = false)
+    private OffsetDateTime paymentAt;;
 
     @LastModifiedBy
     @Column(name = "updated_by", nullable = false)
