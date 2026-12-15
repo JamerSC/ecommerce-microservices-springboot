@@ -11,6 +11,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class CartController {
 
+//    Method	Endpoint	            Purpose
+//    GET	    /api/cart	            Get current cart
+//    POST	    /api/cart/items	        Add product
+//    PUT	    /api/cart/items/{id}	Change quantity
+//    DELETE	/api/cart/items/{id}	Remove item
+//    DELETE	/api/cart	            Clear cart
+//    POST	    /api/cart/checkout	    Start checkout
+
     private final CartService cartService;
 
     @GetMapping("/test")

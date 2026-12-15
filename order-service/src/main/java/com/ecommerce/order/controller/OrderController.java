@@ -26,6 +26,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class OrderController {
 
+//    Method	Endpoint	            Purpose
+//    POST	    /api/orders	            Create order
+//    GET	    /api/orders	            List orders (admin)
+//    GET	    /api/orders/{id}	    Get order
+//    GET	    /api/orders/my-orders	Customer order history
+//    PATCH	    /api/orders/{id}/cancel	Cancel order
+//    GET	    /api/orders/{id}/items	Get order items
+//    PATCH	    /api/orders/{id}/status	Update order status (admin/system)
+
     private final OrderService orderService;
 
     @GetMapping("/")

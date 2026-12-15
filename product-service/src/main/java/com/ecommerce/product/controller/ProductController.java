@@ -24,6 +24,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ProductController {
 
+//    Method	Endpoint	                        Purpose
+//    GET	    /api/ecommerce/products	            List products
+//    GET	    /api/ecommerce/products/{id}	    Get product details
+//    POST	    /api/ecommerce/products	            Create product
+//    PUT	    /api/ecommerce/products/{id}	    Update product
+//    DELETE	/api/ecommerce/products/{id}	    Delete product
+//    GET	    /api/ecommerce/categories	        List categories
+//    POST	    /api/ecommerce/categories	        Create category
+//    GET	    /api/ecommerce/products/search	    Search products
+//    GET	    /api/ecommerce/products/featured	Featured products
+
     private final ProductService productService;
 
     @GetMapping("/")

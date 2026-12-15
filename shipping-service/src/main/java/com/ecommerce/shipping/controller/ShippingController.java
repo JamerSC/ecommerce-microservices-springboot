@@ -11,6 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class ShippingController {
 
+//    Method	Endpoint	                    Purpose
+//    POST	    /api/shipments	                Create shipment
+//    GET	    /api/shipments/{id}	            Get shipment
+//    GET	    /api/shipments/order/{orderId}	Get shipment by order
+//    GET	    /api/shipments/{id}/tracking	Get tracking history
+//    PATCH	    /api/shipments/{id}/status	    Update delivery status
+
     private final ShippingService shippingService;
 
     @GetMapping("/test")
