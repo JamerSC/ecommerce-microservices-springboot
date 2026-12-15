@@ -29,6 +29,19 @@ import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 @RequiredArgsConstructor
 public class UserController {
 
+//    Method	Endpoint	                Purpose
+//    POST	    /api/auth/register	        Register account
+//    POST	    /api/auth/login	            Authenticate user
+//    GET	    /api/auth/me	            Get logged-in profile
+//    POST	    /api/auth/refresh	        Refresh access token
+//    POST	    /api/auth/logout	        Revoke refresh session
+//    GET	    /api/users	                List users (admin)
+//    GET	    /api/users/{id}	            Get user
+//    PUT	    /api/users/{id}	            Update user
+//    PATCH	    /api/users/{id}/status	    Enable/disable user
+//    GET	    /api/users/{id}/addresses	Get saved addresses
+//    POST	    /api/users/{id}/addresses	Add address
+
     private final UserService userService;
 
     @GetMapping("/")

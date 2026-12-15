@@ -11,6 +11,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class NotificationController {
 
+/*  Method	Endpoint	                        Purpose
+    GET	    /api/notifications	                Get notifications
+    PATCH	/api/notifications/{id}/read	    Mark as read
+    POST	/api/notifications/send	            Send notification (internal/admin)
+    */
+
     private final NotificationService notificationService;
 
     @GetMapping("/test")
