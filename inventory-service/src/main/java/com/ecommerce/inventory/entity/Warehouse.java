@@ -1,10 +1,19 @@
 package com.ecommerce.inventory.entity;
 
+import com.ecommerce.inventory.enums.WarehouseStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "warehouses")
+@Table(
+        name = "warehouses",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_warehouse_name",
+                        columnNames = "name"
+                )
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,12 +25,20 @@ public class Warehouse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = 150)
     private String name;
 
-    @Column(name = "address", nullable = false)
+    @Column(name = "address", nullable = false, length = 500)
     private String address;
 
-    @Column(name = "status", nullable = false)
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private WarehouseStatus status;
+
+    @PrePersist
+    protected void onCreate() {
+        if (status == null) {
+            status = WarehouseStatus.ACTIVE;
+        }
+    }
 }
