@@ -14,7 +14,7 @@ import java.time.OffsetDateTime;
 @ToString
 public class ProductDto {
 
-    private Long id;
+    private String id;
 
     private String name;
 
@@ -22,14 +22,18 @@ public class ProductDto {
 
     private BigDecimal price;
 
-    private Integer stockQuantity;
+    private String categoryId;
 
-    private Long createBy;
+    private String status;
+
+    private String sku;
+
+    private String createdBy;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ssXXX")
     private OffsetDateTime createdAt;
 
-    private Long updateBy;
+    private String updatedBy;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ssXXX")
     private OffsetDateTime updatedAt;
