@@ -1,8 +1,7 @@
 package com.ecommerce.order.entity;
 
+import com.ecommerce.order.enums.OrderStatus;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
@@ -11,7 +10,6 @@ import org.springframework.data.annotation.LastModifiedDate;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.Date;
 
 @Entity
 @Table(name = "orders")
@@ -21,6 +19,10 @@ import java.util.Date;
 @NoArgsConstructor
 @ToString
 public class Order {
+
+    // id, order_number, customer_id, order_status, subtotal, discount, tax, shipping_fee, total_amount
+    // Design decision: Store product name, SKU, and price snapshots in order_items.
+    // This preserves the purchase details even if the product's name or price changes later.
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

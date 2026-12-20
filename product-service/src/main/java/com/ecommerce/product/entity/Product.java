@@ -1,5 +1,6 @@
 package com.ecommerce.product.entity;
 
+import com.ecommerce.product.enums.ProductStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
@@ -23,6 +24,11 @@ import java.time.OffsetDateTime;
 @ToString
 public class Product {
 
+    // id, sku, name, description, price, category_id, status
+    
+    // Important: Product Service owns product descriptions and prices. Inventory Service owns stock quantities.
+    // Don't maintain competing stock values in both services.
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -35,6 +41,13 @@ public class Product {
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
+
+    @Column(name = "category_id", nullable = false)
+    private Long categoryId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false)
+    private ProductStatus status;
 
     @Column(nullable = false)
     private Integer stockQuantity;

@@ -1,8 +1,6 @@
 package com.ecommerce.order.service;
 
-import com.ecommerce.order.dto.CreateOrderDto;
-import com.ecommerce.order.dto.OrderDto;
-import com.ecommerce.order.dto.UpdateOrderDto;
+import com.ecommerce.order.dto.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -28,4 +26,12 @@ public interface OrderService {
     OrderDto updateOrder(Long orderId, UpdateOrderDto orderDto);
 
     void deleteOrder(Long orderId);
+
+    // ==========================================
+    // CUSTOMER
+    // ==========================================
+
+    OrderResponseDto createMyOrder(Long customerId, OrderRequestDto dto);
+
+    List<OrderDto> getMyOrders(Long customerId);
 }
