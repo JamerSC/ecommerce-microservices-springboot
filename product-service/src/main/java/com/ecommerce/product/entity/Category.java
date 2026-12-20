@@ -24,6 +24,6 @@ public class Category {
     @Column(name = "description",length = 1000, columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "parent_id", nullable = false)
+    @Column(name = "parent_id")
     private Long parentId;
 }
