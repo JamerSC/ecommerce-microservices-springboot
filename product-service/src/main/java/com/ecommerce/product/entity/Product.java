@@ -25,7 +25,11 @@ import java.time.OffsetDateTime;
 public class Product {
 
     // id, sku, name, description, price, category_id, status
+<<<<<<< Updated upstream
     
+=======
+
+>>>>>>> Stashed changes
     // Important: Product Service owns product descriptions and prices. Inventory Service owns stock quantities.
     // Don't maintain competing stock values in both services.
 
