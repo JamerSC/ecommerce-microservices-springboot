@@ -117,20 +117,20 @@ public class ProductController {
         );
     }
 
-    @GetMapping("/mock")
-    public List<ProductDto> getMockProducts() {
-        // inline mock data for testing purposes
-        return List.of(
-                new ProductDto(1L, "Product 1", "Description 1", BigDecimal.valueOf(10.0), 100, null, null, null, null),
-                new ProductDto(2L, "Product 2", "Description 2", BigDecimal.valueOf(20.0), 200, null, null, null, null),
-                new ProductDto(3L, "Product 3", "Description 3", BigDecimal.valueOf(30.0), 300, null, null, null, null)
-        );
-
-//        List<ProductDto> mockProducts = List.of(
+//    @GetMapping("/mock")
+//    public List<ProductDto> getMockProducts() {
+//        // inline mock data for testing purposes
+//        return List.of(
 //                new ProductDto(1L, "Product 1", "Description 1", BigDecimal.valueOf(10.0), 100, null, null, null, null),
 //                new ProductDto(2L, "Product 2", "Description 2", BigDecimal.valueOf(20.0), 200, null, null, null, null),
 //                new ProductDto(3L, "Product 3", "Description 3", BigDecimal.valueOf(30.0), 300, null, null, null, null)
 //        );
-//        return mockProducts;
-    }
+//
+////        List<ProductDto> mockProducts = List.of(
+////                new ProductDto(1L, "Product 1", "Description 1", BigDecimal.valueOf(10.0), 100, null, null, null, null),
+////                new ProductDto(2L, "Product 2", "Description 2", BigDecimal.valueOf(20.0), 200, null, null, null, null),
+////                new ProductDto(3L, "Product 3", "Description 3", BigDecimal.valueOf(30.0), 300, null, null, null, null)
+////        );
+////        return mockProducts;
+//    }
 }
