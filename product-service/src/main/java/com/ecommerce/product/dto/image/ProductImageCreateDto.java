@@ -1,8 +1,8 @@
-package com.ecommerce.inventory.dto;
+package com.ecommerce.product.dto.image;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,15 +12,15 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class StockReservationCreateDto {
-
-    @NotBlank(message = "Order ID is required")
-    private String orderId;
+public class ProductImageCreateDto {
 
     @NotBlank(message = "Product ID is required")
     private String productId;
 
-    @NotNull(message = "Quantity is required")
-    @Positive(message = "Quantity must be greater than zero")
-    private Integer quantity;
+    @NotBlank(message = "Image URL is required")
+    @Size(max = 1000)
+    private String imageUrl;
+
+    @NotNull(message = "Primary image status is required")
+    private Boolean isPrimary;
 }

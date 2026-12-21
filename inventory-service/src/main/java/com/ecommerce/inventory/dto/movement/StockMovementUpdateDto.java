@@ -1,4 +1,4 @@
-package com.ecommerce.inventory.dto;
+package com.ecommerce.inventory.dto.movement;
 
 import com.ecommerce.inventory.enums.StockMovementType;
 import jakarta.validation.constraints.NotBlank;
@@ -9,13 +9,11 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.OffsetDateTime;
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class StockMovementCreateDto {
+public class StockMovementUpdateDto {
 
     @NotBlank(message = "Product ID is required")
     private String productId;
