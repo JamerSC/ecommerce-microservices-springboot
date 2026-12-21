@@ -1,4 +1,4 @@
-package com.ecommerce.product.dto;
+package com.ecommerce.product.dto.product;
 
 import com.ecommerce.product.enums.ProductStatus;
 import jakarta.validation.constraints.*;

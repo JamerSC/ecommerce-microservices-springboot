@@ -1,4 +1,4 @@
-package com.ecommerce.inventory.dto;
+package com.ecommerce.inventory.dto.inventory;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

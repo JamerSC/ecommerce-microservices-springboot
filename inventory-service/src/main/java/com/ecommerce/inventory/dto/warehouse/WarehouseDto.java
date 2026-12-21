@@ -1,4 +1,4 @@
-package com.ecommerce.product.dto;
+package com.ecommerce.inventory.dto.warehouse;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -9,13 +9,13 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CategoryDto {
+public class WarehouseDto {
 
     private String id;
 
     private String name;
 
-    private String description;
+    private String address;
 
-    private String parentId;
+    private String status;
 }

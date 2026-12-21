@@ -1,8 +1,8 @@
 package com.ecommerce.product.service;
 
-import com.ecommerce.product.dto.CreateProductDto;
-import com.ecommerce.product.dto.ProductDto;
-import com.ecommerce.product.dto.UpdateProductDto;
+import com.ecommerce.product.dto.product.CreateProductDto;
+import com.ecommerce.product.dto.product.ProductDto;
+import com.ecommerce.product.dto.product.UpdateProductDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

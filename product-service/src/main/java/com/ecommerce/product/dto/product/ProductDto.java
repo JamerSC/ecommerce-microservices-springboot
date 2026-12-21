@@ -1,4 +1,4 @@
-package com.ecommerce.product.dto;
+package com.ecommerce.product.dto.product;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;

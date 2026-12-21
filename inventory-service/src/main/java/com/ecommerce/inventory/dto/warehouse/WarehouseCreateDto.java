@@ -1,4 +1,4 @@
-package com.ecommerce.inventory.dto;
+package com.ecommerce.inventory.dto.warehouse;
 import com.ecommerce.inventory.enums.WarehouseStatus;
 import jakarta.validation.constraints.*;
 import lombok.*;

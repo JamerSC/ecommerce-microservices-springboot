@@ -1,4 +1,4 @@
-package com.ecommerce.inventory.dto;
+package com.ecommerce.inventory.dto.reservation;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,17 +11,17 @@ import java.time.OffsetDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class StockMovementDto {
+public class StockReservationDto {
 
     private String id;
 
-    private String productId;
+    private String orderId;
 
-    private String movementType;
+    private String productId;
 
     private Integer quantity;
 
-    private String referenceId;
+    private String status;
 
-    private OffsetDateTime createdAt;
+    private OffsetDateTime expiresAt;
 }

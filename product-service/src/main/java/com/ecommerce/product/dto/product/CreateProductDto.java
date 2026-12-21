@@ -1,7 +1,6 @@
-package com.ecommerce.product.dto;
+package com.ecommerce.product.dto.product;
 
 import com.ecommerce.product.enums.ProductStatus;
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

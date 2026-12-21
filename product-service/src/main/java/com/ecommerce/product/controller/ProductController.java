@@ -1,8 +1,8 @@
 package com.ecommerce.product.controller;
 
-import com.ecommerce.product.dto.CreateProductDto;
-import com.ecommerce.product.dto.ProductDto;
-import com.ecommerce.product.dto.UpdateProductDto;
+import com.ecommerce.product.dto.product.CreateProductDto;
+import com.ecommerce.product.dto.product.ProductDto;
+import com.ecommerce.product.dto.product.UpdateProductDto;
 import com.ecommerce.product.service.ProductService;
 import com.ecommerce.product.util.ApiResponse;
 import jakarta.validation.Valid;
@@ -15,9 +15,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/ecommerce/products")
