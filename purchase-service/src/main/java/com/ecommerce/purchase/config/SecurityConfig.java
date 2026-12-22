@@ -39,7 +39,7 @@ public class SecurityConfig {
                         // Anyone can view products
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/ecommerce/orders/**"
+                                "/api/ecommerce/purchases/**"
                         ).permitAll()
 
                         // All other endpoints require authentication
