@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.service;
+package com.ecommerce.shipment.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Transactional
 @RequiredArgsConstructor
-public class ShippingServiceImpl implements ShippingService {
+public class ShipmentServiceImpl implements ShipmentService {
 
     @Override
     public String testShippingService() {

@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.entity;
+package com.ecommerce.shipment.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

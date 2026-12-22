@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.config;
+package com.ecommerce.shipment.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

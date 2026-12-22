@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.exception;
+package com.ecommerce.shipment.exception;
 
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
