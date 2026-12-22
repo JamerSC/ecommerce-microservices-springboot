@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.enums;
+package com.ecommerce.shipment.enums;
 
 public enum ShipmentStatus {
     PENDING,

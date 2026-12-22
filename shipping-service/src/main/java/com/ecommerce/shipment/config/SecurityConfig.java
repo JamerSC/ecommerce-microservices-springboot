@@ -1,4 +1,4 @@
-package com.ecommerce.shipping.config;
+package com.ecommerce.shipment.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -39,7 +39,7 @@ public class SecurityConfig {
                         // Anyone can view products
                         .requestMatchers(
                                 HttpMethod.GET,
-                                "/api/ecommerce/shipping/**"
+                                "/api/ecommerce/shipments/**"
                         ).permitAll()
 
                         // All other endpoints require authentication

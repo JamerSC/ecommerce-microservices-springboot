@@ -1,13 +1,13 @@
-package com.ecommerce.shipping.controller;
+package com.ecommerce.shipment.controller;
 
-import com.ecommerce.shipping.service.ShippingService;
+import com.ecommerce.shipment.service.ShipmentService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/ecommerce/shipping")
+@RequestMapping("/api/ecommerce/shipments")
 @RequiredArgsConstructor
 public class ShippingController {
 
@@ -18,10 +18,10 @@ public class ShippingController {
 //    GET	    /api/shipments/{id}/tracking	Get tracking history
 //    PATCH	    /api/shipments/{id}/status	    Update delivery status
 
-    private final ShippingService shippingService;
+    private final ShipmentService shipmentService;
 
     @GetMapping("/test")
     public String testShippingService() {
-        return shippingService.testShippingService();
+        return shipmentService.testShippingService();
     }
 }

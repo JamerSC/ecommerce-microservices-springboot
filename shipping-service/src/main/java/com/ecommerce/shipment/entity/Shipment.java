@@ -1,6 +1,6 @@
-package com.ecommerce.shipping.entity;
+package com.ecommerce.shipment.entity;
 
-import com.ecommerce.shipping.enums.ShipmentStatus;
+import com.ecommerce.shipment.enums.ShipmentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedBy;
