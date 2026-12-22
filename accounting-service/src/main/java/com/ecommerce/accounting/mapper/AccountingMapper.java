@@ -1,4 +1,4 @@
 package com.ecommerce.accounting.mapper;
 
-public class AccountingMapper {
+public abstract class AccountingMapper {
 }
