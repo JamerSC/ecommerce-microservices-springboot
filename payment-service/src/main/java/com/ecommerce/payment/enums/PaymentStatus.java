@@ -1,10 +1,6 @@
 package com.ecommerce.payment.enums;
 
 public enum PaymentStatus {
-<<<<<<< Updated upstream
-}
-=======
-
     PENDING,
     PROCESSING,
     SUCCESS,
@@ -13,4 +9,3 @@ public enum PaymentStatus {
     REFUNDED,
     PARTIALLY_REFUNDED
 }
->>>>>>> Stashed changes

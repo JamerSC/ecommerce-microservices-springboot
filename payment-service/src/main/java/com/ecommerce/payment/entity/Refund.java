@@ -1,10 +1,6 @@
 package com.ecommerce.payment.entity;
 
-import com.ecommerce.payment.enums.PaymentStatus;
-<<<<<<< Updated upstream
-=======
 import com.ecommerce.payment.enums.RefundStatus;
->>>>>>> Stashed changes
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -35,11 +31,5 @@ public class Refund {
     @Column(name = "reason", columnDefinition = "TEXT")
     private String reason;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-<<<<<<< Updated upstream
-    private PaymentStatus status;
-=======
     private RefundStatus status;
->>>>>>> Stashed changes
 }

@@ -33,8 +33,7 @@ public class Payment {
     
     // id, order_id, customer_id, amount, currency, status, provider
 
-<<<<<<< Updated upstream
-=======
+
     // Card number - Do not store
     // CCV / CVV - Never store
     //Card last four digits - Allowed
@@ -42,15 +41,11 @@ public class Payment {
     //Provider payment token - Use securely
     // Never store CVV, even encrypted. Prefer provider-hosted checkout or tokenized payment methods.
 
->>>>>>> Stashed changes
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-<<<<<<< Updated upstream
-=======
     // Order and Customer references
->>>>>>> Stashed changes
     @Column(name = "order_id", nullable = false)
     private Long orderId;
 
@@ -61,7 +56,6 @@ public class Payment {
     @Column(name = "total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
-<<<<<<< Updated upstream
     @Column(name = "currency", nullable = false, length = 30)
     private String currency;
 
@@ -73,17 +67,6 @@ public class Payment {
 
     @Column(name = "ccv", nullable = false, length = 5)
     private String ccv;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private PaymentStatus status;
-=======
-    @Column(name = "currency", nullable = false, length = 3)
-    private String currency;
->>>>>>> Stashed changes
-
-    @Column(name = "provider", nullable = false, length = 30)
-    private String provider;
 
     // Payment provider information - Stripe PaymentIntent ID or PayPal transaction ID
     @Column(name = "payment_reference", length = 150)
@@ -111,14 +94,8 @@ public class Payment {
     @Column(name = "paid_by", nullable = false, updatable = false)
     private Long paidBy;
 
-    @CreatedDate
-<<<<<<< Updated upstream
-    @Column(name = "payment_at", nullable = false, updatable = false)
-    private OffsetDateTime paymentAt;;
-=======
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
->>>>>>> Stashed changes
 
     @LastModifiedBy
     @Column(name = "updated_by", nullable = false)
