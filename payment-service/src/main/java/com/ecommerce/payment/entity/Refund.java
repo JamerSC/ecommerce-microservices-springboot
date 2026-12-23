@@ -1,6 +1,6 @@
 package com.ecommerce.payment.entity;
 
-import com.ecommerce.payment.enums.PaymentStatus;
+import com.ecommerce.payment.enums.RefundStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,7 +31,5 @@ public class Refund {
     @Column(name = "reason", columnDefinition = "TEXT")
     private String reason;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
-    private PaymentStatus status;
+    private RefundStatus status;
 }
