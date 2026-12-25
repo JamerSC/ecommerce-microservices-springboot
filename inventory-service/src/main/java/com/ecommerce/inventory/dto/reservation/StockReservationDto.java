@@ -24,4 +24,12 @@ public class StockReservationDto {
     private String status;
 
     private OffsetDateTime expiresAt;
+
+    private String createdBy;
+
+    private OffsetDateTime createdAt;
+
+    private String updatedBy;
+
+    private OffsetDateTime updatedAt;
 }

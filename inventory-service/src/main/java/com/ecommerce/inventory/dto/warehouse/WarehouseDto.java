@@ -18,4 +18,12 @@ public class WarehouseDto {
     private String address;
 
     private String status;
+
+    private String createdBy;
+
+    private OffsetDateTime createdAt;
+
+    private String updatedBy;
+
+    private OffsetDateTime updatedAt;
 }

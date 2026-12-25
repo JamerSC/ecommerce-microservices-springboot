@@ -53,5 +53,5 @@ public class Order {
 
     @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
-    private OffsetDateTime updatedAt;;
+    private OffsetDateTime updatedAt;
 }
