@@ -22,11 +22,11 @@ public class OrderDto {
 
     private OrderStatus status;
 
-    private Long createdBy;
+    private String createdBy;
 
     private OffsetDateTime createdAt;
 
-    private Long updatedBy;
+    private String updatedBy;
 
     private OffsetDateTime updatedAt;
 }

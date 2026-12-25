@@ -1,4 +1,4 @@
-package com.ecommerce.inventory.entity;
+spackage com.ecommerce.inventory.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -27,4 +27,20 @@ public class Inventory {
 
     @Column(name = "quantity_reserved", nullable = false)
     private Integer quantityReserved;
+
+    @CreatedBy
+    @Column(name = "created_by", nullable = false, updatable = false)
+    private Long createdBy;
+
+    @CreatedDate
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;;
+
+    @LastModifiedBy
+    @Column(name = "updated_by", nullable = false)
+    private Long updatedBy;
+
+    @LastModifiedDate
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
 }

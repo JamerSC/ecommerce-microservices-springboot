@@ -20,4 +20,12 @@ public class InventoryDto {
 
     // Calculated field
     private Integer availableQuantity;
+
+    private Long createdBy;
+
+    private OffsetDateTime createdAt;
+
+    private Long updatedBy;
+
+    private OffsetDateTime updatedAt;
 }
