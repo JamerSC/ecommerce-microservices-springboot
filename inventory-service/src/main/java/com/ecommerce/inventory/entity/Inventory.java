@@ -34,7 +34,7 @@ public class Inventory {
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
-    private OffsetDateTime createdAt;;
+    private OffsetDateTime createdAt;
 
     @LastModifiedBy
     @Column(name = "updated_by", nullable = false)
