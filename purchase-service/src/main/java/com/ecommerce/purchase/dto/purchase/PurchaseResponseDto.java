@@ -1,8 +1,6 @@
-package com.ecommerce.purchase.dto;
+package com.ecommerce.purchase.dto.purchase;
 
 import com.ecommerce.purchase.enums.PurchaseStatus;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.math.BigDecimal;

@@ -1,4 +1,4 @@
-package com.ecommerce.purchase.dto;
+package com.ecommerce.purchase.dto.purchase;
 
 import jakarta.validation.constraints.*;
 import lombok.*;

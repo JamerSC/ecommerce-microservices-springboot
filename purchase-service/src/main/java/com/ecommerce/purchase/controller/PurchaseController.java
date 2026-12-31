@@ -1,6 +1,6 @@
 package com.ecommerce.purchase.controller;
 
-import com.ecommerce.purchase.dto.PurchaseListDto;
+import com.ecommerce.purchase.dto.purchase.PurchaseListDto;
 import com.ecommerce.purchase.service.PurchaseService;
 import com.ecommerce.purchase.util.ApiResponse;
 import lombok.RequiredArgsConstructor;

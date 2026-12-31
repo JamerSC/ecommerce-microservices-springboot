@@ -1,4 +1,4 @@
-package com.ecommerce.purchase.dto;
+package com.ecommerce.purchase.dto.purchase;
 
 import com.ecommerce.purchase.enums.PurchaseStatus;
 import jakarta.validation.Valid;

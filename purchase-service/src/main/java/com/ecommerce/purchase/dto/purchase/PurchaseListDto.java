@@ -1,5 +1,6 @@
-package com.ecommerce.purchase.dto;
+package com.ecommerce.purchase.dto.purchase;
 
+import com.ecommerce.purchase.entity.PurchaseItem;
 import com.ecommerce.purchase.enums.PurchaseStatus;
 import lombok.*;
 
@@ -55,4 +56,29 @@ public class PurchaseListDto {
     private Long updatedBy;
 
     private OffsetDateTime updatedAt;
+
+    public PurchaseListDto(
+            Long id,
+            String purchaseNumber,
+            Long id1,
+            String supplierName,
+            OffsetDateTime purchaseDate,
+            OffsetDateTime expectedDeliveryDate,
+            PurchaseStatus status,
+            BigDecimal subtotal,
+            BigDecimal discount,
+            BigDecimal taxAmount,
+            BigDecimal shippingFee,
+            String currency,
+            List<PurchaseItem> items,
+            String notes,
+            String approvedBy,
+            OffsetDateTime approvedAt,
+            Long createdBy,
+            OffsetDateTime createdAt,
+            Long updatedBy,
+            OffsetDateTime updatedAt
+    ) {
+        //
+    }
 }

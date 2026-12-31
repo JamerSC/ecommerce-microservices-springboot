@@ -20,6 +20,17 @@ import java.util.List;
 @ToString(exclude = "items")
 public class GoodsReceipt {
 
+    // Recommended quantity calculations
+    // For your receiving process, I recommend distinguishing between received, accepted, and rejected quantities.
+    // Accepted = Received - Rejected
+    // Outstanding = Expected - Received
+
+    // Important validation: Add a class-level custom validator to ensure
+    // quantityReceived cannot exceed quantityExpected.
+    // quantityRejected cannot exceed quantityReceived.
+
+    // Also, calculate quantityAccepted on the backend. Only accepted quantities should increase available inventory.
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -39,11 +50,7 @@ public class GoodsReceipt {
     @Column(length = 500)
     private String notes;
 
-    @OneToMany(
-            mappedBy = "goodsReceipt",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
-    )
+    @OneToMany(mappedBy = "goodsReceipt", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<GoodsReceiptItem> items = new ArrayList<>();
 
     @CreatedBy
